@@ -11,6 +11,8 @@ const settings = {
 const showInputError = (formElement, inputElement, errorMessage, config) => {
   const errorMessageID = inputElement.id + "-error";
   const errorMessageElement = formElement.querySelector("#" + errorMessageID);
+
+  inputElement.classList.add(config.inputErrorClass);
   errorMessageElement.textContent = errorMessage;
   errorMessageElement.classList.add(config.errorClass);
 };
@@ -18,6 +20,8 @@ const showInputError = (formElement, inputElement, errorMessage, config) => {
 const hideInputError = (formElement, inputElement, config) => {
   const errorMessageID = inputElement.id + "-error";
   const errorMessageElement = formElement.querySelector("#" + errorMessageID);
+
+  inputElement.classList.remove(config.inputErrorClass);
   errorMessageElement.textContent = "";
   errorMessageElement.classList.remove(config.errorClass);
 };
@@ -38,7 +42,7 @@ const hasInvalidInput = (inputList) => {
 }
 
 const toggleButtonState = (inputList, buttonElement) => {
-    console.log(hasInvalidInput(inputList));
+   
     if (hasInvalidInput(inputList)) {
         disableButton(buttonElement); 
     } else {
@@ -62,7 +66,7 @@ function setEventListeners(formElement, config) {
 
 
 
-    toggleButtonState(inputList, buttonElement, config);
+    toggleButtonState(inputList, buttonElement);
 
     inputList.forEach((inputElement) => {
         inputElement.addEventListener("input", function () {
