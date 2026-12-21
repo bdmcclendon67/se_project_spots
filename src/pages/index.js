@@ -1,3 +1,23 @@
+import "./index.css";
+
+import {
+  enableValidation,
+  resetValidation,
+  disableButton,
+  settings,
+} from "../scripts/validation.js";
+
+import Api from "../utils/Api.js";
+
+const api = new Api({
+  baseUrl: "https://around-api.en.tripleten-services.com/v1",
+  headers: {
+    authorization: "d206a93f-7f70-4bc4-aba7-bea0dcb15f1f",
+    "Content-Type": "application/json",
+  },
+});
+
+
 const initialCards = [
   {
     name: "Golden Gate Bridge",
@@ -115,8 +135,6 @@ function getCardElement(data) {
   return cardElement;
 }
 
-
-
 let handleEscape;
 
 let handleModalClick;
@@ -201,8 +219,6 @@ function handleAddCardSubmit(evt) {
     link: imageInput.value,
   };
 
-
-
   const cardElement = getCardElement(inputValues);
 
   cardsList.prepend(cardElement);
@@ -221,3 +237,5 @@ initialCards.forEach(function (item) {
 
   cardsList.append(cardElement);
 });
+
+enableValidation(settings);
