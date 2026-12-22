@@ -68,6 +68,17 @@ const cardTemplate = document
 
 const cardsList = document.querySelector(".cards__list");
 
+const deleteCardModal = document.querySelector("#delete-card-modal");
+
+const deleteCardForm = document.querySelector("#delete-card-form");
+
+const deleteCardCancelBtn = deleteCardModal.querySelector(".modal__cancel-btn");
+
+const deleteCardSubmitBtn = deleteCardForm.querySelector(".modal__submit-btn");
+
+let selectedCard;
+let selectedCardId;
+
 function getCardElement(data) {
   const cardElement = cardTemplate.cloneNode(true);
 
@@ -90,7 +101,7 @@ function getCardElement(data) {
   const cardDeleteBtn = cardElement.querySelector(".card__delete-button");
 
   cardDeleteBtn.addEventListener("click", () => {
-    cardElement.remove();
+    handleDeleteCard(cardElement, data);
   });
 
   cardImageEl.addEventListener("click", () => {
@@ -139,6 +150,45 @@ function closeModal(modal) {
 
   modal.removeEventListener("click", handleModalClick);
 }
+
+function handleDeleteCard(cardElement, data) {
+  selectedCard = cardElement;
+  selectedCardId = data._id;
+
+  openModal(deleteCardModal);
+}
+
+function handleDeleteSubmit(evt) {
+  evt.preventDefault();
+
+  const cardToDelete = selectedCard;
+  const cardId = selectedCardId;
+
+  deleteCardSubmitBtn.disabled = true;
+
+  api
+    .removeCard(cardId)
+    .then(() => {
+      cardToDelete.remove();
+
+      closeModal(deleteCardModal);
+
+      selectedCard = null;
+      selectedCardId = null;
+    })
+    .catch((err) => {
+      console.error(err);
+    })
+    .finally(() => {
+      deleteCardSubmitBtn.disabled = false;
+    });
+}
+
+deleteCardForm.addEventListener("submit", handleDeleteSubmit);
+
+deleteCardCancelBtn.addEventListener("click", () => {
+  closeModal(deleteCardModal);
+});
 
 editProfileBtn.addEventListener("click", function () {
   nameInput.value = profileNameElement.textContent;

@@ -38,12 +38,17 @@
               like.
             </p>
             <button class="profile__edit-btn" type="button">
-              <img src="<%= require('./images/Profile-edt-icon.svg') %>" alt="pencil icon" />Edit
-              Profile
+              <img
+                src="<%= require('./images/Profile-edt-icon.svg') %>"
+                alt="pencil icon"
+              />Edit Profile
             </button>
           </div>
           <button class="profile__add-btn" type="button">
-            <img src="<%= require('./images/profile-add-icon.svg') %>" alt="plus icon" />New Post
+            <img
+              src="<%= require('./images/profile-add-icon.svg') %>"
+              alt="plus icon"
+            />New Post
           </button>
         </section>
         <section class="cards page__section">
@@ -170,6 +175,30 @@
         ></button>
         <img src="#" alt="" class="modal__image" />
         <p class="modal__caption"></p>
+      </div>
+    </div>
+    <div class="modal" id="delete-card-modal">
+      <div class="modal__container modal__container_type_delete">
+        <button
+          class="modal__close-btn modal__close-btn_type_delete"
+          type="button"
+          aria-label="Close modal"
+        ></button>
+
+        <h2 class="modal__title modal__title_type_delete">
+          Are you sure you want to delete this image?
+        </h2>
+
+        <form class="modal__form modal__form_type_delete" id="delete-card-form">
+          <button
+            class="modal__submit-btn modal__submit-btn_type_delete"
+            type="submit"
+          >
+            Delete
+          </button>
+
+          <button class="modal__cancel-btn" type="button">Cancel</button>
+        </form>
       </div>
     </div>
   </body>
