@@ -94,10 +94,13 @@ function getCardElement(data) {
 
   const cardLikeBtn = cardElement.querySelector(".card__like-button");
 
-  cardLikeBtn.addEventListener("click", () => {
-    cardLikeBtn.classList.toggle("card__like-button_active");
-  });
+  if (data.isLiked) {
+    cardLikeBtn.classList.add("card__like-button_active");
+  }
 
+  cardLikeBtn.addEventListener("click", () => {
+    handleLikeCard(cardLikeBtn, data._id);
+  });
   const cardDeleteBtn = cardElement.querySelector(".card__delete-button");
 
   cardDeleteBtn.addEventListener("click", () => {
@@ -181,6 +184,30 @@ function handleDeleteSubmit(evt) {
     })
     .finally(() => {
       deleteCardSubmitBtn.disabled = false;
+    });
+}
+
+function handleLikeCard(cardLikeBtn, cardId) {
+  const isLiked = cardLikeBtn.classList.contains("card__like-button_active");
+
+  cardLikeBtn.disabled = true;
+
+  const request = isLiked
+    ? api.removeCardLike(cardId)
+    : api.addCardLike(cardId);
+
+  request
+    .then((cardData) => {
+      cardLikeBtn.classList.toggle(
+        "card__like-button_active",
+        cardData.isLiked,
+      );
+    })
+    .catch((err) => {
+      console.error(err);
+    })
+    .finally(() => {
+      cardLikeBtn.disabled = false;
     });
 }
 
