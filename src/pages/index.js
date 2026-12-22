@@ -17,8 +17,6 @@ const api = new Api({
   },
 });
 
-
-
 const editProfileBtn = document.querySelector(".profile__edit-btn");
 
 const editProfileModal = document.querySelector("#edit-profile-modal");
@@ -173,11 +171,22 @@ previewModalCloseBtn.addEventListener("click", function () {
 function handleProfileFormSubmit(evt) {
   evt.preventDefault();
 
-  profileNameElement.textContent = nameInput.value;
+  const inputValues = {
+    name: nameInput.value,
+    about: descriptionInput.value,
+  };
 
-  profileDescriptionElement.textContent = descriptionInput.value;
+  api
+    .editUserInfo(inputValues)
+    .then((userData) => {
+      profileNameElement.textContent = userData.name;
+      profileDescriptionElement.textContent = userData.about;
 
-  closeModal(editProfileModal);
+      closeModal(editProfileModal);
+    })
+    .catch((err) => {
+      console.error(err);
+    });
 }
 
 editProfileForm.addEventListener("submit", handleProfileFormSubmit);

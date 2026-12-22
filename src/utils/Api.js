@@ -27,4 +27,15 @@ export default class Api {
   getAppInfo() {
     return Promise.all([this.getUserInfo(), this.getInitialCards()]);
   }
+
+  editUserInfo({ name, about }) {
+    return fetch(`${this._baseUrl}/users/me`, {
+      method: "PATCH",
+      headers: this._headers,
+      body: JSON.stringify({
+        name,
+        about,
+      }),
+    }).then(this._checkResponse);
+  }
 }
