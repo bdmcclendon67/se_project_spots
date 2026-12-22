@@ -196,19 +196,25 @@ function handleAddCardSubmit(evt) {
 
   const inputValues = {
     name: captionInput.value,
-
     link: imageInput.value,
   };
 
-  const cardElement = getCardElement(inputValues);
+  api
+    .addCard(inputValues)
+    .then((cardData) => {
+      const cardElement = getCardElement(cardData);
 
-  cardsList.prepend(cardElement);
+      cardsList.prepend(cardElement);
 
-  evt.target.reset();
+      newPostForm.reset();
 
-  disableButton(cardSubmitButton);
+      disableButton(cardSubmitButton);
 
-  closeModal(newPostModal);
+      closeModal(newPostModal);
+    })
+    .catch((err) => {
+      console.error(err);
+    });
 }
 
 newPostForm.addEventListener("submit", handleAddCardSubmit);
