@@ -45,6 +45,16 @@ const profileDescriptionElement = document.querySelector(
 
 const profileAvatarElement = document.querySelector(".profile__avatar");
 
+const editAvatarBtn = document.querySelector(".profile__avatar-edit-btn");
+
+const editAvatarModal = document.querySelector("#edit-avatar-modal");
+
+const editAvatarForm = document.querySelector("#edit-avatar-form");
+
+const avatarLinkInput = editAvatarForm.querySelector("#avatar-link-input");
+
+const avatarSubmitBtn = editAvatarForm.querySelector(".modal__submit-btn");
+
 const newPostForm = document.querySelector("#new-post-form");
 
 const imageInput = newPostForm.querySelector("#card-image-input");
@@ -114,6 +124,16 @@ function getCardElement(data) {
 
     previewModalCaption.textContent = data.name;
     openModal(previewModal);
+  });
+
+  editAvatarBtn.addEventListener("click", () => {
+    editAvatarForm.reset();
+
+    resetValidation(editAvatarForm, [avatarLinkInput], settings);
+
+    disableButton(avatarSubmitBtn);
+
+    openModal(editAvatarModal);
   });
 
   return cardElement;
@@ -312,5 +332,29 @@ api
   .catch((err) => {
     console.error(err);
   });
+
+function handleAvatarFormSubmit(evt) {
+  evt.preventDefault();
+
+  const inputValues = {
+    avatar: avatarLinkInput.value,
+  };
+
+  api
+    .editAvatar(inputValues)
+    .then((userData) => {
+      profileAvatarElement.src = userData.avatar;
+
+      editAvatarForm.reset();
+      disableButton(avatarSubmitBtn);
+
+      closeModal(editAvatarModal);
+    })
+    .catch((err) => {
+      console.error(err);
+    });
+}
+
+ editAvatarForm.addEventListener("submit", handleAvatarFormSubmit);
 
 enableValidation(settings);

@@ -18,11 +18,18 @@
       </header>
       <main class="content">
         <section class="profile page__section">
-          <img
-            src="<%= require('./images/avatar.jpg') %>"
-            alt="Bessie Coleman"
-            class="profile__avatar"
-          />
+          <div class="profile__avatar-container">
+            <img
+              src="<%= require('./images/avatar.jpg') %>"
+              alt="Bessie Coleman"
+              class="profile__avatar"
+            />
+            <button
+              class="profile__avatar-edit-btn"
+              type="button"
+              aria-label="Edit profile picture"
+            ></button>
+          </div>
           <div class="profile__column">
             <h1 class="profile__name">
               Bessie Coleman, the woman, the myth, the legend. She is a woman
@@ -198,6 +205,40 @@
           </button>
 
           <button class="modal__cancel-btn" type="button">Cancel</button>
+        </form>
+      </div>
+    </div>
+    <div class="modal" id="edit-avatar-modal">
+      <div class="modal__container">
+        <button
+          class="modal__close-btn"
+          type="button"
+          aria-label="Close modal"
+        ></button>
+
+        <h2 class="modal__title">Edit profile avatar</h2>
+
+        <form class="modal__form" id="edit-avatar-form">
+          <label class="modal__label" for="avatar-link-input">
+            Profile picture link
+            <input
+              class="modal__input"
+              type="url"
+              name="avatar"
+              id="avatar-link-input"
+              placeholder="Paste a link to the picture"
+              required
+            />
+            <span id="avatar-link-input-error" class="modal__error"></span>
+          </label>
+
+          <button
+            class="modal__submit-btn modal__submit-btn_type_disabled"
+            type="submit"
+            disabled
+          >
+            Save
+          </button>
         </form>
       </div>
     </div>

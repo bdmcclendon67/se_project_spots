@@ -49,11 +49,13 @@ const toggleButtonState = (inputList, buttonElement) => {
     disableButton(buttonElement);
   } else {
     buttonElement.disabled = false;
+    buttonElement.classList.remove(settings.inactiveButtonClass);
   }
 };
 
 export const disableButton = (buttonElement) => {
   buttonElement.disabled = true;
+  buttonElement.classList.add(settings.inactiveButtonClass);
 };
 
 export const resetValidation = (formElement, inputList, config) => {
