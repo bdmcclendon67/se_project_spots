@@ -98,7 +98,7 @@ The application was developed using design specifications provided through Figma
 
 ## Project Pitch Video
 
-Sprint 9 project walkthrough: Link to be added after recording.
+[Sprint 9 Project Walkthrough](https://www.loom.com/share/2f1de17956604de5837cf0d662905c86) *LOOM DOES NOT ALLOW ME TO DOWNLOAD THE LINK, SO I HAD TO SHARE THIS LINK THAT ANYONE SHOULD BE ABLE TO ACCESS*
 
 ## Author
 
