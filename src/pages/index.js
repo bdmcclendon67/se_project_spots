@@ -21,6 +21,10 @@ const editProfileBtn = document.querySelector(".profile__edit-btn");
 
 const editProfileModal = document.querySelector("#edit-profile-modal");
 
+const editProfileForm = document.querySelector("#edit-profile-form");
+
+const profileSubmitButton = editProfileForm.querySelector(".modal__submit-btn");
+
 const editProfileCloseBtn = editProfileModal.querySelector(".modal__close-btn");
 
 const newPostBtn = document.querySelector(".profile__add-btn");
@@ -28,8 +32,6 @@ const newPostBtn = document.querySelector(".profile__add-btn");
 const newPostModal = document.querySelector("#new-post-modal");
 
 const newPostCloseBtn = newPostModal.querySelector(".modal__close-btn");
-
-const editProfileForm = document.querySelector("#edit-profile-form");
 
 const nameInput = editProfileForm.querySelector("#profile-name-input");
 
@@ -126,16 +128,6 @@ function getCardElement(data) {
     openModal(previewModal);
   });
 
-  editAvatarBtn.addEventListener("click", () => {
-    editAvatarForm.reset();
-
-    resetValidation(editAvatarForm, [avatarLinkInput], settings);
-
-    disableButton(avatarSubmitBtn);
-
-    openModal(editAvatarModal);
-  });
-
   return cardElement;
 }
 
@@ -174,6 +166,23 @@ function closeModal(modal) {
   modal.removeEventListener("click", handleModalClick);
 }
 
+function renderLoading(
+  isLoading,
+  button,
+  defaultText = "Save",
+  loadingText = "Saving...",
+) {
+  button.dataset.loading = String(isLoading);
+
+  if (isLoading) {
+    button.textContent = loadingText;
+    button.disabled = true;
+  } else {
+    button.textContent = defaultText;
+    button.disabled = false;
+  }
+}
+
 function handleDeleteCard(cardElement, data) {
   selectedCard = cardElement;
   selectedCardId = data._id;
@@ -187,15 +196,13 @@ function handleDeleteSubmit(evt) {
   const cardToDelete = selectedCard;
   const cardId = selectedCardId;
 
-  deleteCardSubmitBtn.disabled = true;
+  renderLoading(true, deleteCardSubmitBtn, "Delete", "Deleting...");
 
   api
     .removeCard(cardId)
     .then(() => {
       cardToDelete.remove();
-
       closeModal(deleteCardModal);
-
       selectedCard = null;
       selectedCardId = null;
     })
@@ -203,7 +210,7 @@ function handleDeleteSubmit(evt) {
       console.error(err);
     })
     .finally(() => {
-      deleteCardSubmitBtn.disabled = false;
+      renderLoading(false, deleteCardSubmitBtn, "Delete");
     });
 }
 
@@ -251,6 +258,16 @@ editProfileCloseBtn.addEventListener("click", function () {
   closeModal(editProfileModal);
 });
 
+editAvatarBtn.addEventListener("click", () => {
+  editAvatarForm.reset();
+
+  resetValidation(editAvatarForm, [avatarLinkInput], settings);
+
+  disableButton(avatarSubmitBtn);
+
+  openModal(editAvatarModal);
+});
+
 newPostBtn.addEventListener("click", function () {
   resetValidation(newPostModal, [imageInput, captionInput], settings);
 
@@ -273,6 +290,8 @@ function handleProfileFormSubmit(evt) {
     about: descriptionInput.value,
   };
 
+  renderLoading(true, profileSubmitButton);
+
   api
     .editUserInfo(inputValues)
     .then((userData) => {
@@ -283,6 +302,10 @@ function handleProfileFormSubmit(evt) {
     })
     .catch((err) => {
       console.error(err);
+    })
+    .finally(() => {
+      renderLoading(false, profileSubmitButton);
+      profileSubmitButton.disabled = !editProfileForm.checkValidity();
     });
 }
 
@@ -296,24 +319,24 @@ function handleAddCardSubmit(evt) {
     link: imageInput.value,
   };
 
+  renderLoading(true, cardSubmitButton);
+
   api
     .addCard(inputValues)
     .then((cardData) => {
       const cardElement = getCardElement(cardData);
-
       cardsList.prepend(cardElement);
-
       newPostForm.reset();
-
-      disableButton(cardSubmitButton);
-
       closeModal(newPostModal);
     })
     .catch((err) => {
       console.error(err);
+    })
+    .finally(() => {
+      renderLoading(false, cardSubmitButton);
+      cardSubmitButton.disabled = !newPostForm.checkValidity();
     });
 }
-
 newPostForm.addEventListener("submit", handleAddCardSubmit);
 
 api
@@ -340,21 +363,26 @@ function handleAvatarFormSubmit(evt) {
     avatar: avatarLinkInput.value,
   };
 
+  renderLoading(true, avatarSubmitBtn);
+
   api
     .editAvatar(inputValues)
     .then((userData) => {
       profileAvatarElement.src = userData.avatar;
 
       editAvatarForm.reset();
-      disableButton(avatarSubmitBtn);
 
       closeModal(editAvatarModal);
     })
     .catch((err) => {
       console.error(err);
+    })
+    .finally(() => {
+      renderLoading(false, avatarSubmitBtn);
+      avatarSubmitBtn.disabled = !editAvatarForm.checkValidity();
     });
 }
 
- editAvatarForm.addEventListener("submit", handleAvatarFormSubmit);
+editAvatarForm.addEventListener("submit", handleAvatarFormSubmit);
 
 enableValidation(settings);

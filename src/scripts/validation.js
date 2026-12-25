@@ -45,11 +45,10 @@ const hasInvalidInput = (inputList) => {
 };
 
 const toggleButtonState = (inputList, buttonElement) => {
-  if (hasInvalidInput(inputList)) {
+  if (hasInvalidInput(inputList) || buttonElement.dataset.loading === "true") {
     disableButton(buttonElement);
   } else {
     buttonElement.disabled = false;
-    buttonElement.classList.remove(settings.inactiveButtonClass);
   }
 };
 

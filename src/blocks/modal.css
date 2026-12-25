@@ -285,3 +285,12 @@
     width: 100%;
   }
 }
+
+.modal__submit-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.modal__submit-btn:disabled:hover {
+  opacity: 0.5;
+}
