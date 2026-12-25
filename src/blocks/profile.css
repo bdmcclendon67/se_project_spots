@@ -160,3 +160,9 @@
     max-width: 288px;
   }
 }
+
+@media (hover: none) {
+  .profile__avatar-edit-btn {
+    opacity: 1;
+  }
+}

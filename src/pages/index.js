@@ -4,6 +4,7 @@ import {
   enableValidation,
   resetValidation,
   disableButton,
+  enableButton,
   settings,
 } from "../scripts/validation.js";
 
@@ -25,13 +26,9 @@ const editProfileForm = document.querySelector("#edit-profile-form");
 
 const profileSubmitButton = editProfileForm.querySelector(".modal__submit-btn");
 
-const editProfileCloseBtn = editProfileModal.querySelector(".modal__close-btn");
-
 const newPostBtn = document.querySelector(".profile__add-btn");
 
 const newPostModal = document.querySelector("#new-post-modal");
-
-const newPostCloseBtn = newPostModal.querySelector(".modal__close-btn");
 
 const nameInput = editProfileForm.querySelector("#profile-name-input");
 
@@ -70,8 +67,6 @@ const cardSubmitButton = newPostModal.querySelector(".modal__submit-btn");
 const previewModalImage = previewModal.querySelector(".modal__image");
 
 const previewModalCaption = previewModal.querySelector(".modal__caption");
-
-const previewModalCloseBtn = previewModal.querySelector(".modal__close-btn");
 
 const cardTemplate = document
   .querySelector("#card-template")
@@ -139,12 +134,16 @@ function openModal(modal) {
   modal.classList.add("modal_is-opened");
 
   handleEscape = function (evt) {
-    if (evt.key === "Escape") {
+    if (evt.key === "Escape" && !modal.querySelector('[data-loading="true"]')) {
       closeModal(modal);
     }
   };
 
   handleModalClick = function (evt) {
+    if (modal.querySelector('[data-loading="true"]')) {
+      return;
+    }
+
     if (
       evt.target === modal ||
       evt.target.classList.contains("modal__close-btn")
@@ -176,10 +175,10 @@ function renderLoading(
 
   if (isLoading) {
     button.textContent = loadingText;
-    button.disabled = true;
+    disableButton(button);
   } else {
     button.textContent = defaultText;
-    button.disabled = false;
+    enableButton(button);
   }
 }
 
@@ -241,7 +240,9 @@ function handleLikeCard(cardLikeBtn, cardId) {
 deleteCardForm.addEventListener("submit", handleDeleteSubmit);
 
 deleteCardCancelBtn.addEventListener("click", () => {
-  closeModal(deleteCardModal);
+  if (deleteCardSubmitBtn.dataset.loading !== "true") {
+    closeModal(deleteCardModal);
+  }
 });
 
 editProfileBtn.addEventListener("click", function () {
@@ -252,10 +253,6 @@ editProfileBtn.addEventListener("click", function () {
   resetValidation(editProfileModal, [nameInput, descriptionInput], settings);
 
   openModal(editProfileModal);
-});
-
-editProfileCloseBtn.addEventListener("click", function () {
-  closeModal(editProfileModal);
 });
 
 editAvatarBtn.addEventListener("click", () => {
@@ -272,14 +269,6 @@ newPostBtn.addEventListener("click", function () {
   resetValidation(newPostModal, [imageInput, captionInput], settings);
 
   openModal(newPostModal);
-});
-
-newPostCloseBtn.addEventListener("click", function () {
-  closeModal(newPostModal);
-});
-
-previewModalCloseBtn.addEventListener("click", function () {
-  closeModal(previewModal);
 });
 
 function handleProfileFormSubmit(evt) {
@@ -305,7 +294,8 @@ function handleProfileFormSubmit(evt) {
     })
     .finally(() => {
       renderLoading(false, profileSubmitButton);
-      profileSubmitButton.disabled = !editProfileForm.checkValidity();
+
+      resetValidation(editProfileForm, [nameInput, descriptionInput], settings);
     });
 }
 
@@ -334,7 +324,8 @@ function handleAddCardSubmit(evt) {
     })
     .finally(() => {
       renderLoading(false, cardSubmitButton);
-      cardSubmitButton.disabled = !newPostForm.checkValidity();
+
+      resetValidation(newPostForm, [imageInput, captionInput], settings);
     });
 }
 newPostForm.addEventListener("submit", handleAddCardSubmit);
@@ -379,7 +370,8 @@ function handleAvatarFormSubmit(evt) {
     })
     .finally(() => {
       renderLoading(false, avatarSubmitBtn);
-      avatarSubmitBtn.disabled = !editAvatarForm.checkValidity();
+
+      resetValidation(editAvatarForm, [avatarLinkInput], settings);
     });
 }
 

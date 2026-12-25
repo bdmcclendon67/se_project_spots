@@ -3,9 +3,9 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Spots of Coffee</title>
+    <title>Spots</title>
     <meta name="author" content="Benjamin McClendon" />
-    <meta name="description" content="Coffee Shop landing page" />
+    <meta name="description" content="An interactive photo-sharing application" />
   </head>
   <body>
     <div class="page">
@@ -65,8 +65,8 @@
                 <img src="#" alt="" class="card__image" />
                 <div class="card__content">
                   <h2 class="card__title"></h2>
-                  <button class="card__like-button" type="button"></button>
-                  <button class="card__delete-button" type="button"></button>
+                  <button class="card__like-button" type="button" aria-label="Like photo"></button>
+                  <button class="card__delete-button" type="button" aria-label="Delete photo"></button>
                 </div>
               </li>
             </template>
@@ -91,7 +91,7 @@
           <label class="modal__label" for="profile-name-input"
             >Name
             <input
-              class="modal__input modal__input_type_error"
+              class="modal__input"
               type="text"
               name="name"
               minlength="2"
@@ -106,7 +106,7 @@
             >Description
 
             <input
-              class="modal__input modal__input_type_error"
+              class="modal__input"
               type="text"
               id="profile-description-input"
               placeholder="Describe yourself"
@@ -152,7 +152,7 @@
           <label class="modal__label" for="card-caption-input"
             >Caption
             <input
-              class="modal__input modal__input_type_error"
+              class="modal__input"
               type="text"
               name="caption"
               id="card-caption-input"

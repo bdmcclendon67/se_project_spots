@@ -4,11 +4,11 @@
   "description": "An interactive photo-sharing application that allows users to edit their profile, add photos, like posts, and delete cards.",
   "main": "index.js",
   "scripts": {
-    "build": "webpack --mode production",
-    "dev": "webpack serve --mode development",
-    "predeploy": "npm run build",
-    "deploy": "gh-pages -d dist"
-  },
+  "build": "webpack --mode production --node-env production",
+  "dev": "webpack serve --mode development",
+  "predeploy": "npm run build",
+  "deploy": "gh-pages -d dist"
+},
   "repository": {
     "type": "git",
     "url": "git+https://github.com/bdmcclendon67/se_project_spots.git"

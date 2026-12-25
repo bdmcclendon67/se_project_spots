@@ -1,54 +1,109 @@
-# Project 3: Spots
+# Spots — Interactive Photo-Sharing Application
 
-### Overview
+## Overview
 
-- Intro
-- Figma
-- Images
+Spots is a responsive, interactive photo-sharing web application developed as part of the TripleTen Software Engineering program.
 
-**Intro**
+The application allows users to customize their profiles, share images, interact with photo cards, and manage their content through a REST API. The project demonstrates the integration of frontend development, asynchronous JavaScript, server-side data persistence, and modern development tools.
 
-Hello world! My name is Benjamin McClendon, a software engineering student at TripleTen.This project is made so all the elements are displayed correctly on popular screen sizes. As an engineer, I have learned that accessibility is important to ensure that everyone has access to your content.
+## Features
 
-**Technology Used**
+- Responsive layouts for desktop, tablet, and mobile devices
+- Profile name and description editing
+- Profile avatar customization
+- Creation and deletion of photo cards
+- Like and unlike functionality
+- Full-size image preview modals
+- Real-time form validation
+- Loading states and duplicate submission prevention
+- API integration and persistent user data
+- Asynchronous error handling
 
--HTML
--CSS
--Responsive Design
+## Technologies Used
 
-**Figma**
+- HTML5
+- CSS3
+- JavaScript (ES6+)
+- Object-Oriented Programming
+- BEM Methodology
+- REST API
+- Fetch API
+- Promises
+- Webpack
+- Babel
+- PostCSS
+- npm
+- Git and GitHub
+- GitHub Pages
 
-- [Link to the project on Figma](https://www.figma.com/file/BBNm2bC3lj8QQMHlnqRsga/Sprint-3-Project-%E2%80%94-Spots?type=design&node-id=2%3A60&mode=design&t=afgNFybdorZO6cQo-1)
+## API Integration
 
-**Images**
+The application communicates with a remote REST API through a dedicated Api class.
 
-The way you'll do this at work is by exporting images directly from Figma — we recommend doing that to practice more. Don't forget to optimize them [here](https://tinypng.com/), so your project loads faster.
+Supported HTTP methods include:
 
-![Code](./images/HTML%20code%20for%20Spots.png)
+- GET — Retrieve user information and photo cards
+- POST — Create new photo cards
+- PATCH — Update profile information and avatar
+- PUT — Like photo cards
+- DELETE — Remove photo cards and likes
 
-The first step is to start building the foundation with HTML code. This is where the website's skeletal structure is created. Everything, including text, buttons, images, etc., are added here and prepared to be positioned and styled properly using CSS.
+The application uses Promise.all() to retrieve initial user information and photo cards concurrently.
 
-![Profile](./images/Spots%20Profile%20Card.png)
+## Running the Project Locally
 
-This is the profile section I designed using code that was replicated from Figma.
+Clone the repository:
 
-![Pictures](./images/Full%20page%20SPOTS%20desktop%20view.png)
+```bash
+git clone https://github.com/bdmcclendon67/se_project_spots.git
+```
 
-This is the desktop view for the Spots project. In order to achieve this, I gained a solid understanding of grid positioning, proper use of margins and padding, and flexbox positioning.
+Navigate to the project directory:
+
+```bash
+cd se_project_spots
+```
+
+Install dependencies:
+
+```bash
+npm install
+```
+
+Configure the required TripleTen API authorization credential before running the application.
+
+Start the development server:
+
+```bash
+npm run dev
+```
+
+Create a production build:
+
+```bash
+npm run build
+```
 
 ## Deployment
 
-This project is deployed to GitHub Pages.
+The application is hosted using GitHub Pages.
 
-Deployment Link: https://bdmcclendon67.github.io/se_project_spots/
+[View the live application](https://bdmcclendon67.github.io/se_project_spots/)
+
+## Design
+
+The application was developed using design specifications provided through Figma.
+
+[Sprint 9 Figma Design](https://www.figma.com/design/mXGZ6wZ4QPKx5KjpHX9QCV/Sprint-9-Project--Spots?node-id=0-1&p=f&t=Yds3gTE9llvikhD3-0)
 
 ## Project Pitch Video
 
-A video describing my project:
+Sprint 9 project walkthrough: Link to be added after recording.
 
-[Project Pitch Video 1](https://drive.google.com/file/d/1O2BITs7713ZHah4xXPn47jCzmqyQul92/view?usp=drive_link)
-[Project Pitch Video 2](https://www.loom.com/share/3198eda4c5704c5299d0864f2b1ff9af) 
+## Author
 
-*Loom was not allowing me to download the video to move to Google Drive without a subscription. Also, I turned the camera on when recording, but for some reason it kept sharing my screen. Let me know if I need to do it again.*
+**Benjamin McClendon**
 
-Good luck and have fun!
+Software Engineering Student | TripleTen
+
+[GitHub Profile](https://github.com/bdmcclendon67)

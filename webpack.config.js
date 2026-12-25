@@ -1,4 +1,3 @@
-
 const path = require("path");
 const HtmlWebpackPlugin = require("html-webpack-plugin");
 const { CleanWebpackPlugin } = require("clean-webpack-plugin");
@@ -14,8 +13,7 @@ module.exports = {
     publicPath: "",
   },
 
-  mode: "development",
-  devtool: "inline-source-map",
+  devtool: process.env.NODE_ENV === "production" ? false : "inline-source-map",
   stats: "errors-only",
   devServer: {
     static: path.resolve(__dirname, "./dist"),

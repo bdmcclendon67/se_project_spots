@@ -15,6 +15,7 @@
   justify-content: center;
   padding: 10px;
   font-family: "Poppins", Helvetica, Arial, sans-serif;
+  z-index: 10;
 }
 
 .modal__image {

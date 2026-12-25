@@ -48,7 +48,7 @@ const toggleButtonState = (inputList, buttonElement) => {
   if (hasInvalidInput(inputList) || buttonElement.dataset.loading === "true") {
     disableButton(buttonElement);
   } else {
-    buttonElement.disabled = false;
+    enableButton(buttonElement);
   }
 };
 
@@ -57,10 +57,19 @@ export const disableButton = (buttonElement) => {
   buttonElement.classList.add(settings.inactiveButtonClass);
 };
 
+export const enableButton = (buttonElement) => {
+  buttonElement.disabled = false;
+  buttonElement.classList.remove(settings.inactiveButtonClass);
+};
+
 export const resetValidation = (formElement, inputList, config) => {
   inputList.forEach((input) => {
     hideInputError(formElement, input, config);
   });
+
+  const buttonElement = formElement.querySelector(config.submitButtonSelector);
+
+  toggleButtonState(inputList, buttonElement);
 };
 
 function setEventListeners(formElement, config) {
