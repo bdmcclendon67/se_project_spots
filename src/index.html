@@ -28,7 +28,7 @@
               class="profile__avatar-edit-btn"
               type="button"
               aria-label="Edit profile picture"
-            ></button>
+            ><span class="profile__avatar-edit-text">Edit Avatar</span></button>
           </div>
           <div class="profile__column">
             <h1 class="profile__name">
@@ -80,13 +80,13 @@
       </footer>
     </div>
     <div class="modal" id="edit-profile-modal">
-      <div class="modal__container">
+      <div class="modal__container modal__container_type_profile">
         <button
           class="modal__close-btn"
           type="button"
           aria-label="Close modal"
         ></button>
-        <h2 class="modal__title">Edit Profile</h2>
+        <h2 class="modal__title">Edit profile</h2>
         <form class="modal__form" id="edit-profile-form">
           <label class="modal__label" for="profile-name-input"
             >Name
@@ -135,7 +135,7 @@
           type="button"
           aria-label="Close modal"
         ></button>
-        <h2 class="modal__title">New Post</h2>
+        <h2 class="modal__title">New post</h2>
         <form class="modal__form" id="new-post-form">
           <label class="modal__label" for="card-image-input"
             >Image link
@@ -209,7 +209,7 @@
       </div>
     </div>
     <div class="modal" id="edit-avatar-modal">
-      <div class="modal__container">
+      <div class="modal__container modal__container_type_avatar">
         <button
           class="modal__close-btn"
           type="button"
@@ -220,13 +220,13 @@
 
         <form class="modal__form" id="edit-avatar-form">
           <label class="modal__label" for="avatar-link-input">
-            Profile picture link
+            Profile Picture 
             <input
               class="modal__input"
               type="url"
               name="avatar"
               id="avatar-link-input"
-              placeholder="Paste a link to the picture"
+              placeholder="Paste the link to an image"
               required
             />
             <span id="avatar-link-input-error" class="modal__error"></span>

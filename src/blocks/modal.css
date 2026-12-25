@@ -105,6 +105,16 @@
   border-radius: 8px;
   background-color: #fff;
   padding: 32px 50px;
+  box-sizing: border-box;
+}
+
+.modal__container_type_profile {
+  max-width: 630px;
+}
+
+.modal__container_type_avatar {
+  max-width: 505px;
+  box-sizing: border-box;
 }
 
 .modal__title {
@@ -215,7 +225,7 @@
 .modal__container_type_delete {
   max-width: 630px;
   box-sizing: border-box;
-  padding: 60px 20px;
+  padding: 32px 20px;
   text-align: center;
 }
 
@@ -227,8 +237,10 @@
 }
 
 .modal__close-btn_type_delete {
-  top: 16px;
-  right: 16px;
+  background-image: url(../images/Close-Icon.svg);
+  opacity: 1;
+  top: 0;
+  right: -52.5px;
 }
 
 .modal__form_type_delete {
@@ -269,7 +281,7 @@
 
 @media screen and (max-width: 480px) {
   .modal__container_type_delete {
-    padding: 60px 12px 12px;
+    padding: 16px 12px;
   }
 
   .modal__title_type_delete {
@@ -278,12 +290,18 @@
 
   .modal__form_type_delete {
     flex-direction: column;
+    align-items: center;
     gap: 12px;
   }
 
   .modal__submit-btn_type_delete,
   .modal__cancel-btn {
-    width: 100%;
+    width: 156px;
+  }
+
+  .modal__close-btn_type_delete {
+    top: -48px;
+    right: 0;
   }
 }
 
